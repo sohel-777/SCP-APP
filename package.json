@@ -1,0 +1,39 @@
+{
+  "name": "scp-app",
+  "version": "1.0.0",
+  "description": "Dual-pane drag-and-drop SFTP file manager for Mac <-> remote Linux",
+  "main": "src/main.js",
+  "author": "sohel",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac"
+  },
+  "dependencies": {
+    "ssh2-sftp-client": "^11.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.sohel.scpapp",
+    "productName": "SCP App",
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dir",
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
